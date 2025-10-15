@@ -1,0 +1,109 @@
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f172a;
+  --primary-contrast: #ffffff;
+  --danger: #dc2626;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2b;
+  --text: #e6edf7;
+  --muted: #9fb0c8;
+  --border: #22314d;
+  --primary: #e6edf7;
+  --primary-contrast: #0b1020;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.container { max-width: 980px; margin: 0 auto; padding: 1rem; }
+
+.app__header {
+  position: sticky; top: 0; background: color-mix(in oklab, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.header__inner { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; gap: 1rem; }
+.brand { font-size: 1.1rem; margin: 0; font-weight: 700; }
+
+.nav a { margin-right: .75rem; text-decoration: none; color: var(--muted); font-size: .9rem; }
+.nav a:last-child { margin-right: 0; }
+.nav a:hover { text-decoration: underline; color: var(--text); }
+
+.page h2 { margin: .5rem 0 1rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.grid { display: grid; gap: .75rem; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+label.input { font-size: .9rem; color: var(--text); display: block; }
+label.input span { display: block; margin-bottom: .35rem; color: var(--muted); }
+label.input input {
+  width: 100%; padding: .6rem .7rem; border-radius: 10px;
+  border: 1px solid var(--border); background: #fff0;
+  color: var(--text);
+  background-color: color-mix(in oklab, var(--surface) 96%, transparent);
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+label.input input:focus { outline: none; border-color: #94a3b8; box-shadow: 0 0 0 3px color-mix(in oklab, #94a3b8 35%, transparent); }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-top: .5rem; gap: .5rem; flex-wrap: wrap; }
+.btn, .link-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .55rem .9rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn.primary { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+.btn.danger { color: var(--danger); border-color: var(--danger); background: var(--surface); }
+.btn + .btn { margin-left: .5rem; }
+
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .75rem; }
+.kv dt { color: var(--muted); text-transform: capitalize; font-size: .9rem; }
+.kv dd { margin: 0; font-weight: 600; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td { border-top: 1px solid var(--border); padding: .5rem .25rem; text-align: left; }
+
+.small { font-size: .875rem; color: var(--muted); }
+
+.notice { font-size: .9rem; color: var(--muted); margin-bottom: .5rem; }
+.bad { color: var(--danger); font-weight: 600; }
+
+pre.snapshot {
+  background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 12px; overflow: auto;
+}
+
+.footer {
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
